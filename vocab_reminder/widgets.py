@@ -396,6 +396,7 @@ class ReviewDialog(QDialog):
         if is_close(typed, word["meaning_vi"]):
             self.record(True)
             self.verdict.setText("✓ Chính xác!")
+            self.buttons["next"].setText("TIẾP THEO →  (Enter)")
             self.show_stage("pass", "next")
         else:
             self.verdict.setText("✗ Chưa khớp — đáp án ở bên dưới")
@@ -403,9 +404,12 @@ class ReviewDialog(QDialog):
             self.show_stage("fail", "bad")
 
     def give_up(self):
+        """Don't know: counts as not remembered, but show the meaning so it can be learned."""
+        self.record(False)
         self.details.setText(self.word_details(self.words[self.index]))
-        self.verdict.setText("Không sao, nhớ lần sau nhé!")
-        self.resolve(False)
+        self.verdict.setText("Không sao — đọc nghĩa rồi nhớ lần sau nhé!")
+        self.buttons["next"].setText("ĐÃ ĐỌC • TIẾP THEO →  (Enter / Space)")
+        self.show_stage("pass", "next")
 
     def overrule(self):
         self.resolve(True)
